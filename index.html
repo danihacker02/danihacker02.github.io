@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="google-signin-client_id"
+          content="708322489888-7oipc2peg0hl04q3gi8cj8eat1nbn8u2.apps.googleusercontent.com">
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <title>Google Login Pràctica</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 60px;
+        }
+        #boto-sortir {
+            display: none;
+            padding: 10px 18px;
+            background: #d9534f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        #boto-sortir:hover {
+            background: #c9302c;
+        }
+        #missatge-benvinguda {
+            display: none;
+            margin-top: 20px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Inici de Sessió amb Google DANI</h1>
+
+    <div id="g_id_onload"
+         data-client_id="708322489888-7oipc2peg0hl04q3gi8cj8eat1nbn8u2.apps.googleusercontent.com"
+         data-callback="onSignIn">
+    </div>
+
+    <div class="g_id_signin" data-type="standard"></div>
+
+    <h2 id="missatge-benvinguda">Benvingut/da!</h2>
+
+    <button id="boto-sortir" onclick="signOut()">Desconnectar</button>
+
+
+    <script>
+        function onSignIn(response) {
+
+            var id_token = response.credential;
+            console.log("ID Token: " + id_token);
+            document.getElementById("missatge-benvinguda").style.display = "block";
+            document.getElementById("boto-sortir").style.display = "inline-block";
+            document.querySelector(".g_id_signin").style.display = "none";
+        }
+
+        function signOut() {
+            document.getElementById("missatge-benvinguda").style.display = "none";
+            document.getElementById("boto-sortir").style.display = "none";
+            document.querySelector(".g_id_signin").style.display = "block";
+            google.accounts.id.disableAutoSelect();
+        }
+    </script>
+
+</body>
+</html>
